@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Dancing+Script:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Shardee';
+  src: url('/fonts/Shardee.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto Mono', monospace;
+  background-color: #1B22A6;
+  color: #DEEDFF;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Shardee', cursive;
+}
+
+/* ── Continuous mesh gradient background (applied via fixed div in App) ─────── */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 55% 65% at 0%   35%,  rgba(27,  34,  166, 0.85) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 92%  8%,   rgba(158,179,255, 0.95) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 55% at 88%  85%,  rgba(255,191,236, 0.90) 0%, transparent 58%),
+    radial-gradient(ellipse 45% 55% at 10%  88%,  rgba(222,237,255, 0.75) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 55% at 48%  48%,  rgba(69, 106,255, 0.75) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 65%  20%,  rgba(255,191,236, 0.60) 0%, transparent 50%),
+    radial-gradient(ellipse 35% 40% at 30%  60%,  rgba(158,179,255, 0.55) 0%, transparent 50%),
+    #2a35c8;
+}
+
+/* ── Noise texture overlay ──────────────────────────────────────────────────── */
+.noise-overlay {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.045;
+}
+
+/* ── Liquid glass cards ─────────────────────────────────────────────────────── */
+.liquid-glass-blue {
+  background: rgba(27, 34, 166, 0.4);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.liquid-glass-sky {
+  background: rgba(158, 179, 255, 0.4);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 8px 32px rgba(0, 0, 0, 0.14);
+}
+
+.liquid-glass-pink {
+  background: rgba(255, 191, 236, 0.4);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-22px) scale(1.02); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float   { animation: float 7s ease-in-out infinite; }
+.animate-float-2 { animation: float-slow 9s ease-in-out infinite 2s; }
+.animate-float-3 { animation: float-slow 8s ease-in-out infinite 1s; }
+.animate-fade-up { animation: fade-up 0.8s ease-out both; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.25s; }
+.delay-300 { animation-delay: 0.4s; }
+.delay-400 { animation-delay: 0.55s; }
+
+/* ── CD disc (click to spin) ────────────────────────────────────────────────── */
+.cd-disc-wrap {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.cd-disc-wrap:hover { transform: scale(1.04); }
+
+.cd-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    /* fine concentric data grooves */
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 3px
+    ),
+    /* soft rainbow refraction, low opacity */
+    conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 179, 222, 0.30),
+      rgba(192, 132, 252, 0.24),
+      rgba(129, 140, 248, 0.22),
+      rgba(96, 165, 250, 0.22),
+      rgba(110, 231, 183, 0.24),
+      rgba(253, 230, 138, 0.26),
+      rgba(244, 114, 182, 0.28),
+      rgba(192, 132, 252, 0.24),
+      rgba(255, 179, 222, 0.30)
+    ),
+    /* silvery metallic base */
+    radial-gradient(
+      circle at 50% 42%,
+      #eef1f8 0%,
+      #cfd6e6 40%,
+      #b3bcd4 68%,
+      #d6dcea 100%
+    );
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.25),
+    0 0 30px rgba(200, 210, 235, 0.35);
+}
+
+/* spinning state — the whole disc (and its label/hole) rotate together */
+.cd-disc.spinning {
+  animation: cd-spin 3.5s linear infinite;
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.3),
+    0 0 45px rgba(200, 210, 235, 0.55);
+}
+
+@keyframes cd-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* iridescent sheen highlight */
+.cd-disc::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,0.4) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.cd-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  background: rgba(14, 18, 110, 0.92);
+  border: 1.5px solid rgba(158,179,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cd-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cd-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 11%;
+  height: 11%;
+  border-radius: 50%;
+  background: #0e1260;
+  border: 1.5px solid rgba(158,179,255,0.5);
+  z-index: 2;
+}
+
+/* details panel reveal */
+@keyframes detail-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.detail-panel { animation: detail-in 0.45s ease-out; }
+
+/* ── About: designer sticker board ──────────────────────────────────────────── */
+.sticker {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 9999px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(14, 18, 110, 0.32);
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.25s ease;
+  cursor: default;
+}
+.sticker:hover {
+  transform: rotate(0deg) scale(1.09);
+  z-index: 5;
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(0.8); }
+  50%      { opacity: 1;   transform: scale(1.15); }
+}
+
+/* ── Skill tags ────────────────────────────────────────────────────────────── */
+.skill-tag {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-family: 'Roboto Mono', monospace;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* ── Glass ─────────────────────────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* floating liquid-glass nav card */
+.nav-glass {
+  background: rgba(120, 140, 235, 0.28);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 10px 34px rgba(14, 18, 110, 0.38);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #1B22A6; }
+::-webkit-scrollbar-thumb { background: #456AFF; border-radius: 4px; }
